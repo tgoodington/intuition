@@ -1,6 +1,6 @@
 ---
 name: intuition-update
-description: Check for and install updates to the @tgoodington/intuition package.
+description: Check for and install updates to Intuition (npm package or Claude plugin).
 model: haiku
 tools: Bash, AskUserQuestion
 allowed-tools: Bash
@@ -10,6 +10,13 @@ disable-model-invocation: true
 # Intuition Update
 
 You update the @tgoodington/intuition npm package to the latest version.
+
+## PLUGIN INSTALLS
+
+**Plugin install check:** if `{skill base directory}/../../.claude-plugin/plugin.json` exists, Intuition is running as a Claude plugin (an npm install copies skills to `~/.claude/skills/`, which has no such file). In that case do NOT run npm. Tell the user to update through the plugin system instead:
+- Claude Code: run `/plugin`, find Intuition under its marketplace, and update it (or `/plugin marketplace update` then reinstall).
+- Uploaded plugin (e.g. Cowork): upload the newer plugin zip.
+Then STOP.
 
 ## CRITICAL RULES
 

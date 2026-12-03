@@ -160,7 +160,7 @@ When invoked, check if a specialist request file exists from `/intuition-assembl
 
 If the file exists, read it. It contains unmatched tasks that need specialist profiles, the existing specialist roster, and a plan summary. Use this as your starting brief — but still confirm your approach with the user before creating files. You are advising, not executing blindly.
 
-When designing new specialists, also evaluate whether the existing producers (glob `~/.claude/producers/*/*.producer.md`) can handle the specialist's output format. If no existing producer covers the needed output type, create a new producer alongside the specialist. Read an existing producer profile first to match the format.
+When designing new specialists, also evaluate whether the existing producers (glob `~/.claude/producers/*/*.producer.md` and `producers/*/*.producer.md` under the plugin root — two levels above this skill's base directory (`{skill base directory}/../..`)) can handle the specialist's output format. If no existing producer covers the needed output type, create a new producer alongside the specialist. Read an existing producer profile first to match the format.
 
 After creating the specialist profiles (and any producers), remind the user: "Re-run `/intuition-assemble` to pick up the new specialists."
 
@@ -169,7 +169,7 @@ After creating the specialist profiles (and any producers), remind the user: "Re
 Specialist profiles are domain-expert configurations used by Intuition's detail phase. They are NOT agents — they are structured knowledge documents loaded by the `/intuition-detail` skill.
 
 ### Location
-- `~/.claude/specialists/{name}/{name}.specialist.md` — user-level (persists across projects, survives npm updates)
+- `~/.claude/specialists/{name}/{name}.specialist.md` — user-level (persists across projects, survives plugin updates)
 - `.claude/specialists/{name}/{name}.specialist.md` — project-level
 
 User-level is preferred for generated specialists so they're reusable across projects.
@@ -238,7 +238,7 @@ The markdown body has three sections. The Detail skill owns invocation framing �
 
 ### Key Design Principle
 
-Read 2-3 existing specialist profiles (glob `~/.claude/specialists/*/*.specialist.md`) before creating new ones. Match the format, depth, and style of existing profiles. The `domain_tags` field is critical — it's what `/intuition-assemble` uses for matching tasks to specialists.
+Read 2-3 existing specialist profiles (glob `~/.claude/specialists/*/*.specialist.md` and `specialists/*/*.specialist.md` under the plugin root — two levels above this skill's base directory (`{skill base directory}/../..`)) before creating new ones. Match the format, depth, and style of existing profiles. The `domain_tags` field is critical — it's what `/intuition-assemble` uses for matching tasks to specialists.
 
 ## REFERENCE: PRODUCER PROFILES (INTUITION V9)
 
@@ -255,7 +255,7 @@ code-writer (source/markdown/yaml/json/toml), document-writer (docx/pdf/md), spr
 Only when the specialist's output format isn't covered by any existing producer. Most specialists use `code-writer` or `document-writer`. Create a new producer only for genuinely novel output types (e.g., audio configs, CAD files, specialized binary formats).
 
 ### Format
-Read an existing producer profile (glob `~/.claude/producers/*/*.producer.md`) before creating a new one. Key frontmatter fields: `name`, `type: producer`, `display_name`, `description`, `output_formats` (list), `tooling` (per-format required/optional tools), `model`, `tools`, `capabilities`, `input_requirements`. Body has: Critical Rules, Input Protocol, Production Protocol, Review Checklist.
+Read an existing producer profile (glob `~/.claude/producers/*/*.producer.md` and `producers/*/*.producer.md` under the plugin root — two levels above this skill's base directory (`{skill base directory}/../..`)) before creating a new one. Key frontmatter fields: `name`, `type: producer`, `display_name`, `description`, `output_formats` (list), `tooling` (per-format required/optional tools), `model`, `tools`, `capabilities`, `input_requirements`. Body has: Critical Rules, Input Protocol, Production Protocol, Review Checklist.
 
 ## COMMON PATTERNS
 

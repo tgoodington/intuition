@@ -206,7 +206,7 @@ Launch `intuition-researcher` agents to gather technical context. Research is ta
 
 Research agents are optional — skip them when the technical approach is obvious from the tasks and map.
 
-**Specialist lens.** When a slice group sits squarely in a domain with a matching profile in the `specialists/` registry (scan `.claude/specialists/`, then `~/.claude/specialists/`) — e.g., database architecture, legal analysis, business analysis — read that profile and fold its question-set and risk knowledge into this group's research prompts and your own design thinking. This is a lens, not a gate: no extra approval step, no separate specialist phase. Skip it when no profile clearly matches.
+**Specialist lens.** When a slice group sits squarely in a domain with a matching profile in the `specialists/` registry (scan `.claude/specialists/`, then `~/.claude/specialists/`, then `specialists/` under the plugin root — two levels above this skill's base directory (`{skill base directory}/../..`)) — e.g., database architecture, legal analysis, business analysis — read that profile and fold its question-set and risk knowledge into this group's research prompts and your own design thinking. This is a lens, not a gate: no extra approval step, no separate specialist phase. Skip it when no profile clearly matches.
 
 ### 3b. Design Decisions
 

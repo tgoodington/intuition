@@ -149,7 +149,7 @@ For each task per `team_assignment.json` execution order (parallelize tasks with
 3. Load the producer profile from the registry. Scan in order:
    - Project: `.claude/producers/{producer-name}/{producer-name}.producer.md`
    - User: `~/.claude/producers/{producer-name}/{producer-name}.producer.md`
-   - Framework-shipped: scan the `producers/` directory at the package root
+   - Framework-shipped: scan `producers/` under the plugin root — two levels above this skill's base directory (`{skill base directory}/../..`)
 4. Construct the delegation prompt using the producer profile as system instructions. Direct the subagent to READ the blueprint from disk (do NOT inject blueprint content into the prompt — this avoids duplicating large files in both parent and subagent contexts). Only include non-test output files in the delegation.
 5. Spawn the producer as an `intuition-code-writer` agent (or appropriate producer-specific agent if one exists). Use the model declared in the producer profile.
 

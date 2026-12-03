@@ -36,6 +36,8 @@ Step 6: Report completion and suggest next step
 
 ## STEP 0: ENFORCE GLOBAL INSTALL
 
+**Plugin install check:** if `{skill base directory}/../../.claude-plugin/plugin.json` exists, Intuition is running as a Claude plugin (an npm install copies skills to `~/.claude/skills/`, which has no such file). In that case skip the rest of Step 0 and go to Step 1.
+
 Before anything else, check whether `@tgoodington/intuition` is installed locally (project-level) vs globally.
 
 Run these checks using Bash:

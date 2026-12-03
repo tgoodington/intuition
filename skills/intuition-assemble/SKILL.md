@@ -47,7 +47,7 @@ Scan three tiers in priority order. Deduplicate by `name` — first found wins.
 1. Glob `.claude/specialists/*/*.specialist.md` (project-level)
 2. Glob `~/.claude/specialists/*/*.specialist.md` (user-level, expand `~` via Bash)
 3. Framework-bundled specialists — try in order, stop at first success:
-   a. **Plugin path**: Glob `${CLAUDE_PLUGIN_ROOT}/specialists/*/*.specialist.md`. If `${CLAUDE_PLUGIN_ROOT}` is empty or the glob returns nothing, fall through.
+   a. **Plugin path**: Glob `{plugin_root}/specialists/*/*.specialist.md`, where `{plugin_root}` is the plugin root — two levels above this skill's base directory (`{skill base directory}/../..`). If `${CLAUDE_PLUGIN_ROOT}` is set, it is the same directory. If the glob returns nothing, fall through.
    b. **npm path**: Run `node -e "console.log(require.resolve('@tgoodington/intuition/package.json'))"` via Bash, extract the directory. Glob `{package_root}/specialists/*/*.specialist.md`.
    c. **Fallback**: Glob `node_modules/@tgoodington/intuition/specialists/*/*.specialist.md` relative to project root.
 
@@ -58,7 +58,7 @@ If zero specialists found after all three tiers, HALT with this message:
 - `.claude/specialists/` (project-level)
 - `~/.claude/specialists/` (user-level)
 - Install the Intuition plugin: `/plugin install intuition`
-- Or install via npm: `npm install -g @tgoodington/intuition`"
+- Or reinstall the Intuition plugin"
 
 ### Step 3: Scan Producer Registry
 

@@ -153,12 +153,12 @@ Map each task's domain to a producer profile:
 | Form | `form-filler` |
 | Other | best-matching `*.producer.md`, if one exists |
 
-**Producers are profiles, not subagents.** A producer such as `ui-writer` is a `.producer.md` file installed under `~/.claude/producers/` — it is NOT a registered agent, so you CANNOT pass it as `subagent_type`; that call would fail. To use a producer you MUST load its profile body and inject it as the subagent's system instructions, then spawn the work as an `intuition-code-writer` agent (the registered implementer). **This injection is the step that makes `ui-writer`'s aesthetic rules — and every other producer's domain rules — actually take effect. Skipping it silently discards the entire reason `ui/*` tasks are separated from `code/*`.**
+**Producers are profiles, not subagents.** A producer such as `ui-writer` is a `.producer.md` file shipped in this plugin's `producers/` directory (or under `~/.claude/producers/`) — it is NOT a registered agent, so you CANNOT pass it as `subagent_type`; that call would fail. To use a producer you MUST load its profile body and inject it as the subagent's system instructions, then spawn the work as an `intuition-code-writer` agent (the registered implementer). **This injection is the step that makes `ui-writer`'s aesthetic rules — and every other producer's domain rules — actually take effect. Skipping it silently discards the entire reason `ui/*` tasks are separated from `code/*`.**
 
 **Load the profile.** Scan in order, first found wins:
 1. Project: `.claude/producers/{producer-name}/{producer-name}.producer.md`
 2. User: `~/.claude/producers/{producer-name}/{producer-name}.producer.md`
-3. Framework: scan the package root `producers/` directory
+3. Framework: scan `producers/` under the plugin root — two levels above this skill's base directory (`{skill base directory}/../..`)
 
 Read the matched profile. Use the `model` declared in its frontmatter for the spawned `intuition-code-writer` agent. If the domain maps to no profile (plain `code/*`) or no profile file is found, spawn `intuition-code-writer` directly with no injected profile.
 
